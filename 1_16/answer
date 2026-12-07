@@ -1,0 +1,13 @@
+Running app: https://exercises-docker-basics-5oet.onrender.com/
+backend: https://exercises-docker-basics-ex16.onrender.com/
+
+I deployed the frontend and backend from exercise 1.14 to Render.com as two Docker web services by linking my directory directly to Render. 
+The root is set as the github's main/ as the dockerfiles copies files from other exercises (1_11/1_12)
+
+Config: The frontend requires the backend's public url at build time, so first I deployed the backend, fed that link as an environment to the front end (render Env),
+and then rebuilt the backend by updating REQUEST_ORIGIN as an environment in render's websites. 
+This makes the frontend use an ARG for the backend URL for Render, and serves as Render's PORT variable.
+
+The 1.14 button turns green on the running app, meaning the containerized app is running successfully.
+
+This is done using Render's free plan, meaning there may be delay when testing this at a later date (the service slows down/stops when idle).
