@@ -1,0 +1,16 @@
+FROM golang:1.24
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /myproject
+
+COPY 1_13 . 
+
+RUN go build -o server 
+
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+
+CMD ["./server"]
