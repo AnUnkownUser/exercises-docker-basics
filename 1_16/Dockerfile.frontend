@@ -15,7 +15,13 @@ RUN npm install
 
 COPY 1_12 .
 
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
+ARG REACT_APP_BACKEND_URL=http://localhost:8080
+ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
+
+RUN npm run build
+RUN npm install -g serve
+
+CMD serve -s -l ${PORT:-5001} build
 
 RUN npm run build
 
