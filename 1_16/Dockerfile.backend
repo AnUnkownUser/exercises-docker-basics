@@ -8,7 +8,6 @@ COPY 1_13 .
 
 RUN go build -o server 
 
-ENV PORT=8080
 ENV REQUEST_ORIGIN=http://localhost:5001
 
 EXPOSE 8080
